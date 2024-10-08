@@ -1,0 +1,116 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "format:{state_code}-{district_name}",
+ "creation": "2024-09-05 10:56:11.417430",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "unique_code",
+  "district_name",
+  "state_zone",
+  "state_code",
+  "code_digit_option",
+  "district_wise_count",
+  "state_zone_name",
+  "country",
+  "district_zone_list",
+  "sales_person"
+ ],
+ "fields": [
+  {
+   "fieldname": "district_name",
+   "fieldtype": "Data",
+   "label": "District Name"
+  },
+  {
+   "fieldname": "state_zone",
+   "fieldtype": "Link",
+   "label": "State Zone",
+   "options": "State Zone"
+  },
+  {
+   "fieldname": "unique_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "District Unique Code",
+   "read_only": 1
+  },
+  {
+   "fieldname": "district_wise_count",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "District Wise Count"
+  },
+  {
+   "fieldname": "code_digit_option",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Code Digit Option",
+   "options": "Single(1)\nDouble(01)\nTriple(001)",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "state_zone.unique_code",
+   "fieldname": "state_code",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "State Code "
+  },
+  {
+   "fetch_from": "state_zone.zone_name",
+   "fieldname": "state_zone_name",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "State Zone Name"
+  },
+  {
+   "fieldname": "district_zone_list",
+   "fieldtype": "Table",
+   "label": "District Zone List",
+   "options": "District Zone ChildTable"
+  },
+  {
+   "fieldname": "country",
+   "fieldtype": "Link",
+   "label": "Country",
+   "options": "Country"
+  },
+  {
+   "fieldname": "sales_person",
+   "fieldtype": "Link",
+   "label": "Sales Person",
+   "options": "Sales Person",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-10-08 15:23:19.200709",
+ "modified_by": "Administrator",
+ "module": "Location Wise Code",
+ "name": "Districts",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "state_zone_name",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "district_name"
+}

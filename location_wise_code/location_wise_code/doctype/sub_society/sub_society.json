@@ -1,0 +1,117 @@
+{
+ "actions": [],
+ "allow_import": 1,
+ "allow_rename": 1,
+ "autoname": "format:{society_code}-{sub_society_name}",
+ "creation": "2024-09-05 18:31:50.891931",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "unique_code",
+  "sub_society_name",
+  "society",
+  "society_code",
+  "code_digit_option",
+  "sub_society_wise_count",
+  "society_name",
+  "country",
+  "street_list",
+  "sales_person"
+ ],
+ "fields": [
+  {
+   "fieldname": "sub_society_name",
+   "fieldtype": "Data",
+   "label": "Sub Society Name"
+  },
+  {
+   "fieldname": "society",
+   "fieldtype": "Link",
+   "label": "Society",
+   "options": "Society"
+  },
+  {
+   "fieldname": "code_digit_option",
+   "fieldtype": "Select",
+   "hidden": 1,
+   "label": "Code Digit Option",
+   "options": "Single(1)\nDouble(01)\nTriple(001)",
+   "read_only": 1
+  },
+  {
+   "fieldname": "sub_society_wise_count",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Sub Society Wise Count"
+  },
+  {
+   "fieldname": "unique_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Sub Society Unique Code",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "society.unique_code",
+   "fieldname": "society_code",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Society Code",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "society.society_name",
+   "fieldname": "society_name",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "label": "Society Name"
+  },
+  {
+   "fieldname": "street_list",
+   "fieldtype": "Table",
+   "label": "Street List",
+   "options": "Street ChildTable"
+  },
+  {
+   "fieldname": "country",
+   "fieldtype": "Link",
+   "label": "Country",
+   "options": "Country"
+  },
+  {
+   "fieldname": "sales_person",
+   "fieldtype": "Link",
+   "label": "Sales Person",
+   "options": "Sales Person",
+   "read_only": 1
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2024-10-08 15:25:27.553964",
+ "modified_by": "Administrator",
+ "module": "Location Wise Code",
+ "name": "Sub Society",
+ "naming_rule": "Expression",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "search_fields": "society_name",
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "sub_society_name"
+}
