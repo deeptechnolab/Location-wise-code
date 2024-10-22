@@ -10,10 +10,14 @@
   "unique_code",
   "area_name",
   "district_zone",
+  "country",
+  "column_break_eaxy",
+  "latitude",
+  "longitude",
+  "section_break_klwt",
   "district_code",
   "code_digit_option",
   "area_wise_count",
-  "country",
   "area_zone_list",
   "district_zone_name",
   "sales_person"
@@ -83,11 +87,29 @@
    "label": "Sales Person",
    "options": "Sales Person",
    "read_only": 1
+  },
+  {
+   "fieldname": "latitude",
+   "fieldtype": "Data",
+   "label": "Latitude"
+  },
+  {
+   "fieldname": "longitude",
+   "fieldtype": "Data",
+   "label": "Longitude"
+  },
+  {
+   "fieldname": "column_break_eaxy",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "section_break_klwt",
+   "fieldtype": "Section Break"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-10-08 15:23:47.771395",
+ "modified": "2024-10-22 11:35:38.115874",
  "modified_by": "Administrator",
  "module": "Location Wise Code",
  "name": "Area",
