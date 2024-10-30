@@ -1,6 +1,7 @@
 {
  "actions": [],
  "allow_rename": 1,
+ "autoname": "format:ROUTE-{sales_person}-{#####}",
  "creation": "2024-10-22 11:24:44.337890",
  "doctype": "DocType",
  "engine": "InnoDB",
@@ -71,10 +72,11 @@
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-10-22 11:28:56.324553",
+ "modified": "2024-10-30 10:30:02.981698",
  "modified_by": "Administrator",
  "module": "Location Wise Code",
  "name": "Route Allocation",
+ "naming_rule": "Expression",
  "owner": "Administrator",
  "permissions": [
   {
