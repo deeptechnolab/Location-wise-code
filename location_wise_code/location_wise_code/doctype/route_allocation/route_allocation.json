@@ -7,15 +7,23 @@
  "engine": "InnoDB",
  "field_order": [
   "sales_person",
+  "date",
+  "total_shop",
+  "district",
+  "district_name",
   "column_break_gfkg",
   "area",
+  "status",
+  "area_name",
   "location_section",
   "from_column",
   "longitude",
   "latitude",
   "to_column",
   "to_longitude",
-  "to_latitude"
+  "to_latitude",
+  "section_break_wmzq",
+  "lead_list"
  ],
  "fields": [
   {
@@ -68,11 +76,57 @@
    "fieldname": "to_latitude",
    "fieldtype": "Data",
    "label": "To Latitude"
+  },
+  {
+   "fieldname": "date",
+   "fieldtype": "Date",
+   "label": "Date"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "\nWorking\nNot Working"
+  },
+  {
+   "fieldname": "section_break_wmzq",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "lead_list",
+   "fieldtype": "Table",
+   "label": "Lead List",
+   "options": "Lead List"
+  },
+  {
+   "fieldname": "total_shop",
+   "fieldtype": "Int",
+   "label": "Total Shop"
+  },
+  {
+   "fetch_from": "area.area_name",
+   "fieldname": "area_name",
+   "fieldtype": "Data",
+   "label": "Area Name",
+   "read_only": 1
+  },
+  {
+   "fetch_from": "district.district_name",
+   "fieldname": "district_name",
+   "fieldtype": "Data",
+   "label": "District Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "district",
+   "fieldtype": "Link",
+   "label": "District",
+   "options": "Districts"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-10-30 10:30:02.981698",
+ "modified": "2024-11-08 12:32:54.463529",
  "modified_by": "Administrator",
  "module": "Location Wise Code",
  "name": "Route Allocation",
