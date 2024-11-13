@@ -7,14 +7,17 @@
  "engine": "InnoDB",
  "field_order": [
   "sales_person",
-  "date",
-  "total_shop",
   "district",
   "district_name",
+  "total_shop",
+  "type",
+  "disabled",
   "column_break_gfkg",
+  "date",
   "area",
   "area_name",
   "status",
+  "repetation_days",
   "location_section",
   "from_column",
   "source",
@@ -132,11 +135,29 @@
    "fieldname": "destination",
    "fieldtype": "Small Text",
    "label": "Destination"
+  },
+  {
+   "fieldname": "type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "\nNew\nRepeat"
+  },
+  {
+   "default": "0",
+   "fieldname": "disabled",
+   "fieldtype": "Check",
+   "label": "Disabled"
+  },
+  {
+   "depends_on": "eval:doc.type == \"Repeat\";",
+   "fieldname": "repetation_days",
+   "fieldtype": "Int",
+   "label": "Repetation Days"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-11-08 12:40:09.963151",
+ "modified": "2024-11-12 12:48:43.639407",
  "modified_by": "Administrator",
  "module": "Location Wise Code",
  "name": "Route Allocation",

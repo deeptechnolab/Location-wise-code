@@ -16,11 +16,13 @@ function update_route_allocation_records(frm) {
             filters: {
                 "status": "Working"
             },
-            fields: ["name"]
+            fields: ["name","area","sales_person"]
         },
         callback: function (response) {
             if (response.message) {
                 response.message.forEach(route => {
+                    // console.log("data",route  ,  route.sales_person);
+                    if (route.area === frm.doc.custom_area && route.sales_person === frm.doc.custom_sales_person) {
                     frappe.call({
                         method: "frappe.client.get",
                         args: {
@@ -78,6 +80,9 @@ function update_route_allocation_records(frm) {
                                             shop: frm.doc.company_name,
                                             // address: formatted_address
                                         });
+                                        
+                                        
+                                        
 
                                         // Save the new lead entry
                                         frappe.call({
@@ -94,6 +99,7 @@ function update_route_allocation_records(frm) {
                             }
                         }
                     });
+                }
                 });
             }
         }
