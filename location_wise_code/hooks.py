@@ -43,7 +43,7 @@ app_license = "mit"
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-doctype_js = { "Country": "public/js/country.js", "Lead": "public/js/lead.js", "Address": "public/js/address.js"}
+doctype_js = { "Country": "public/js/country.js" }
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
@@ -152,28 +152,24 @@ doctype_js = { "Country": "public/js/country.js", "Lead": "public/js/lead.js", "
 # Scheduled Tasks
 # ---------------
 
-scheduler_events = {
-     "update_repeat_route_allocation": {
-        "0 7 * * *": [
-            "location_wise_code.location_wise_code.doctype.route_allocation.route_allocation.update_repeat_route_allocation"
-        ]
-    },
-	# "all": [
-	# 	"location_wise_code.tasks.all"
-	# ],
-	# "daily": [
-	# 	"location_wise_code.tasks.daily"
-	# ],
-	# "hourly": [
-	# 	"location_wise_code.tasks.hourly"
-	# ],
-	# "weekly": [
-	# 	"location_wise_code.tasks.weekly"
-	# ],
-	# "monthly": [
-	# 	"location_wise_code.tasks.monthly"
-	# ],
-}
+# scheduler_events = {
+
+# 	# "all": [
+# 	# 	"location_wise_code.tasks.all"
+# 	# ],
+# 	# "daily": [
+# 	# 	"location_wise_code.tasks.daily"
+# 	# ],
+# 	# "hourly": [
+# 	# 	"location_wise_code.tasks.hourly"
+# 	# ],
+# 	# "weekly": [
+# 	# 	"location_wise_code.tasks.weekly"
+# 	# ],
+# 	# "monthly": [
+# 	# 	"location_wise_code.tasks.monthly"
+# 	# ],
+# }
 
 # Testing
 # -------
