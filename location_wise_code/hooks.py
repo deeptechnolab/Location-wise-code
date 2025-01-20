@@ -247,9 +247,9 @@ doctype_js = { "Country": "public/js/country.js" }
 # 	"Logging DocType Name": 30  # days to retain logs
 # }
 
-fixtures = [
-    {
-        "dt": "Property Setter",
-        "filters": [["module", "=", "Location Wise Code"]],
-    },
-]
+# fixtures = [
+#     {
+#         "dt": "Property Setter",
+#         "filters": [["module", "=", "Location Wise Code"]],
+#     },
+# ]
