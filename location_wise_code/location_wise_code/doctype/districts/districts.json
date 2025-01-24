@@ -16,7 +16,8 @@
   "state_zone_name",
   "country",
   "district_zone_list",
-  "sales_person"
+  "sales_person",
+  "state"
  ],
  "fields": [
   {
@@ -83,11 +84,19 @@
    "label": "Sales Person",
    "options": "Sales Person",
    "read_only": 1
+  },
+  {
+   "fetch_from": "state_zone.state",
+   "fieldname": "state",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "state",
+   "options": "States"
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-10-08 15:23:19.200709",
+ "modified": "2025-01-24 15:41:06.007690",
  "modified_by": "Administrator",
  "module": "Location Wise Code",
  "name": "Districts",
