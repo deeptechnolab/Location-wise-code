@@ -11,6 +11,7 @@
   "area_name",
   "district_zone",
   "country",
+  "district",
   "column_break_eaxy",
   "latitude",
   "longitude",
@@ -105,11 +106,20 @@
   {
    "fieldname": "section_break_klwt",
    "fieldtype": "Section Break"
+  },
+  {
+   "fetch_from": "district_zone.district",
+   "fieldname": "district",
+   "fieldtype": "Link",
+   "hidden": 1,
+   "label": "District",
+   "options": "Districts",
+   "read_only": 1
   }
  ],
  "index_web_pages_for_search": 1,
  "links": [],
- "modified": "2024-10-22 11:35:38.115874",
+ "modified": "2025-02-12 11:59:24.961720",
  "modified_by": "Administrator",
  "module": "Location Wise Code",
  "name": "Area",
