@@ -101,7 +101,7 @@ class CountryZone(Document):
             self.code_digit_option = "Triple(001)"
 
         # Calculate the count for the country
-        count = frappe.db.count("Country Zone", filters={"country": self.country}) + 1  # Always add 1 to the count
+        count = frappe.db.count("Country Zone", filters={"country": self.country}) + 1  
 
         # Define max counts based on the code_digit_option
         max_single_count = 9  # For "Single(1)", max allowed count is 9

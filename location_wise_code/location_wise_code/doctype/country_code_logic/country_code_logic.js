@@ -3,15 +3,45 @@
 
 frappe.ui.form.on("Country Code Logic", {
     onload(frm) {
-		if (frm.doc.__islocal) {
-			return frm.call("get_data").then(() => {
-				frm.refresh_field("country_code_logic_table");
-			});
-		}
-	},
+        if (frm.doc.__islocal) {
+            frm.call("get_data").then(() => {
+                frm.refresh_field("country_code_logic_table");
+    
+                // Call the second function after the first one completes
+                return frm.call("get_doctype_data");
+            }).then(() => {
+                frm.refresh_field("logic_code_boundaries");
+            });
+        }
+    },
+    
 	refresh(frm) {
-
-	},
+        frm.fields_dict.country_code_logic_table.grid.get_field("doctype_list").get_query = function (doc, cdt, cdn) {
+            
+            let selectedValues = (frm.doc.country_code_logic_table || [])
+                .map(row => row.doctype_list)
+                .filter(value => value); 
+    
+            return {
+                filters: [
+                    ["name", "not in", ["Country", "All Territories", ...selectedValues]]
+                ]
+            };
+        };
+    },
+    validate: function(frm) {
+        let table = frm.doc.country_code_logic_table;
+        
+        if (table.length > 0) {
+            let lastRow = table[table.length - 1]; // Get the last row
+    
+            if (lastRow.is_parent_group == 1) {
+                frappe.throw(__('The last row in "Country Code Logic Table" cannot have "Is Parent Group" set to 1.'));
+            }
+        }
+    }
+    
+    
 });
 
 frappe.ui.form.on('Country Code Logic Table', {
@@ -29,10 +59,10 @@ frappe.ui.form.on('Country Code Logic Table', {
                     return base_value + "01";
                 case 'Triple':  // New case for "Triple"
                     return base_value + "001";
-                case 'Empty':   
-                    return base_value;
-                case 'Not Required':
-                    return "";
+                // case 'Empty':   
+                //     return base_value;
+                // case 'Not Required':
+                //     return "";
                 default:
                     return base_value;
             }
@@ -56,6 +86,25 @@ frappe.ui.form.on('Country Code Logic Table', {
     }
 });
 
+
+frappe.ui.form.on('Logic Code Boundaries', {
+    territory_type: function(frm, cdt, cdn) {
+        let row = frappe.get_doc(cdt, cdn); // Get the current row in Logic Code Boundaries
+        console.log(row);
+        // Find the matching row in "Country Code Logic Table"
+        let matching_row = frm.doc.country_code_logic_table.find(d => d.doctype_list === row.territory_type);
+        console.log(matching_row);
+
+        if (matching_row) {
+            // Set the preview value from the matching row
+            frappe.model.set_value(cdt, cdn, 'preview', matching_row.preview);
+        } else {
+            // If no match found, clear the preview field
+            frappe.model.set_value(cdt, cdn, 'preview', '');
+        }
+    }
+});
+
 // Function to find the nearest non-empty previous row's preview value
 function find_nearest_previous_value(frm, current_idx) {
     let previous_value = '';
@@ -69,250 +118,3 @@ function find_nearest_previous_value(frm, current_idx) {
 
 
 
-// frappe.ui.form.on('Country Code Logic Table', {
-//     refresh(frm) {
-//         // Optional: You can use this if you need to refresh specific fields
-//     },
-//     select: function (frm, cdt, cdn) {
-//         // Get the current row of the child table
-//         let row = frappe.get_doc(cdt, cdn);
-//         let parent_value = frm.doc.country_code; // Fetch the parent field value
-//         let previous_preview_value = "";
-
-//         // Find the index of the current row
-//         const rowIndex = frm.doc.country_code_logic_table.findIndex(
-//             r => r.name === row.name
-//         );
-
-//         // Access the preview value of the previous row, if available
-//         if (rowIndex > 0) {
-//             previous_preview_value = frm.doc.country_code_logic_table[rowIndex - 1].preview || "";
-//         }
-
-//         // Handling logic based on the row's doctype_list
-//         if (row.doctype_list === "Country Zone") {
-//             if (row.select === 'Single') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', parent_value + "1");
-//             } else if (row.select === 'Double') {
-//                 let updated_value = parent_value + "01";
-//                 frappe.model.set_value(cdt, cdn, 'preview', updated_value);
-//                 console.log("Updated Value (Double):", updated_value);
-//             } else if (row.select === 'Empty') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', "");
-//             }
-//         } else if (row.doctype_list === "States") {
-//             // Use the previous row's preview value in the conditions
-//             if (row.select === 'Single') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', previous_preview_value + "1");
-//             } else if (row.select === 'Double') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', previous_preview_value + "01");
-//                 console.log("Updated Value (Double):", previous_preview_value + "0");
-//             } else if (row.select === 'Empty') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', "");
-//             }
-//         }
-//         else if (row.doctype_list === "State Zone") {
-//             // Use the previous row's preview value in the conditions
-//             if (row.select === 'Single') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', previous_preview_value + "1");
-//             } else if (row.select === 'Double') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', previous_preview_value + "01");
-//                 console.log("Updated Value (Double):", previous_preview_value + "0");
-//             } else if (row.select === 'Empty') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', "");
-//             }
-//         }
-//         else if (row.doctype_list === "Districts") {
-//             // Use the previous row's preview value in the conditions
-//             if (row.select === 'Single') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', previous_preview_value + "1");
-//             } else if (row.select === 'Double') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', previous_preview_value + "01");
-//                 console.log("Updated Value (Double):", previous_preview_value + "0");
-//             } else if (row.select === 'Empty') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', "");
-//             }
-//         }else if (row.doctype_list === "District Zone") {
-//             // Use the previous row's preview value in the conditions
-//             if (row.select === 'Single') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', previous_preview_value + "1");
-//             } else if (row.select === 'Double') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', previous_preview_value + "01");
-//                 console.log("Updated Value (Double):", previous_preview_value + "0");
-//             } else if (row.select === 'Empty') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', "");
-//             }
-//         }
-//         else if (row.doctype_list === "Area") {
-//             // Use the previous row's preview value in the conditions
-//             if (row.select === 'Single') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', previous_preview_value + "1");
-//             } else if (row.select === 'Double') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', previous_preview_value + "01");
-//                 console.log("Updated Value (Double):", previous_preview_value + "0");
-//             } else if (row.select === 'Empty') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', "");
-//             }
-//         }
-//         // Refresh the field after updating
-//         frm.refresh_field('country_code_logic_table');
-//     }
-// });
-
-
-// frappe.ui.form.on('Country Code Logic Table', {
-//     refresh(frm) {
-//         // Optional: Additional refresh logic if needed
-//     },
-//     select: function (frm, cdt, cdn) {
-//         // Get the current row of the child table
-//         let row = frappe.get_doc(cdt, cdn);
-//         let parent_value = frm.doc.country_code; // Fetch the parent field value
-//         let previous_preview_value = "";
-
-//         // Find the index of the current row in the child table
-//         const rowIndex = frm.doc.country_code_logic_table.findIndex(
-//             r => r.name === row.name
-//         );
-
-//         // Find the nearest previous non-empty 'preview' value by looping backward
-//         for (let i = rowIndex - 1; i >= 0; i--) {
-//             const prevRow = frm.doc.country_code_logic_table[i];
-//             if (prevRow.preview) {  // Check if the preview value is not empty
-//                 previous_preview_value = prevRow.preview;
-//                 console.log("preview value:",previous_preview_value);
-//                 break; 
-//             }
-//         }
-
-//         // Handling logic based on the row's doctype_list
-//         if (row.doctype_list === "Country Zone") {
-//             if (row.select === 'Single') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', parent_value + "1");
-//             } else if (row.select === 'Double') {
-//                 let updated_value = parent_value + "01";
-//                 frappe.model.set_value(cdt, cdn, 'preview', updated_value);
-//                 console.log("Updated Value (Double):", updated_value);
-//             } else if (row.select === 'Empty') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', parent_value);
-//             }
-//             else if (row.select === 'Not Required') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', "");
-//             }
-//         } else if (row.doctype_list === "States") {
-//             // Use the nearest non-empty previous row's preview value in the conditions
-//             if (row.select === 'Single') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', previous_preview_value + "1");
-//             } else if (row.select === 'Double') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', previous_preview_value + "01");
-//                 console.log("Updated Value (Double):", previous_preview_value + "0");
-//             } else if (row.select === 'Empty') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', previous_preview_value);
-//             }
-//             else if (row.select === 'Not Required') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', "");
-//             }
-//         }
-//         else if (row.doctype_list === "State Zone") {
-//             // Use the nearest non-empty previous row's preview value in the conditions
-//             if (row.select === 'Single') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', previous_preview_value + "1");
-//             } else if (row.select === 'Double') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', previous_preview_value + "01");
-//                 console.log("Updated Value (Double):", previous_preview_value + "0");
-//             } else if (row.select === 'Empty') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', previous_preview_value);
-//             }
-//             else if (row.select === 'Not Required') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', "");
-//             }
-//         }
-//         else if (row.doctype_list === "Districts") {
-//             // Use the nearest non-empty previous row's preview value in the conditions
-//             if (row.select === 'Single') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', previous_preview_value + "1");
-//             } else if (row.select === 'Double') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', previous_preview_value + "01");
-//                 console.log("Updated Value (Double):", previous_preview_value + "0");
-//             } else if (row.select === 'Empty') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', previous_preview_value);
-//             }
-//             else if (row.select === 'Not Required') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', "");
-//             }
-//         }
-//         else if (row.doctype_list === "District Zone") {
-//             // Use the nearest non-empty previous row's preview value in the conditions
-//             if (row.select === 'Single') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', previous_preview_value + "1");
-//             } else if (row.select === 'Double') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', previous_preview_value + "01");
-//                 console.log("Updated Value (Double):", previous_preview_value + "0");
-//             }  else if (row.select === 'Empty') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', previous_preview_value);
-//             }
-//             else if (row.select === 'Not Required') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', "");
-//             }
-//         }
-//         else if (row.doctype_list === "Area") {
-//             // Use the nearest non-empty previous row's preview value in the conditions
-//             if (row.select === 'Single') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', previous_preview_value + "1");
-//             } else if (row.select === 'Double') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', previous_preview_value + "01");
-//                 console.log("Updated Value (Double):", previous_preview_value + "0");
-//             }  else if (row.select === 'Empty') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', previous_preview_value);
-//             }
-//             else if (row.select === 'Not Required') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', "");
-//             }
-//         }
-//         else if (row.doctype_list === "Area Zone") {
-//             // Use the nearest non-empty previous row's preview value in the conditions
-//             if (row.select === 'Single') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', previous_preview_value + "1");
-//             } else if (row.select === 'Double') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', previous_preview_value + "01");
-//                 console.log("Updated Value (Double):", previous_preview_value + "0");
-//             }  else if (row.select === 'Empty') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', previous_preview_value);
-//             }
-//             else if (row.select === 'Not Required') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', "");
-//             }
-//         }
-//         else if (row.doctype_list === "Society") {
-//             // Use the nearest non-empty previous row's preview value in the conditions
-//             if (row.select === 'Single') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', previous_preview_value + "1");
-//             } else if (row.select === 'Double') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', previous_preview_value + "01");
-//                 console.log("Updated Value (Double):", previous_preview_value + "0");
-//             }  else if (row.select === 'Empty') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', previous_preview_value);
-//             }
-//             else if (row.select === 'Not Required') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', "");
-//             }
-//         }
-//         else if (row.doctype_list === "Street") {
-//             // Use the nearest non-empty previous row's preview value in the conditions
-//             if (row.select === 'Single') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', previous_preview_value + "1");
-//             } else if (row.select === 'Double') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', previous_preview_value + "01");
-//                 console.log("Updated Value (Double):", previous_preview_value + "0");
-//             }  else if (row.select === 'Empty') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', previous_preview_value);
-//             }
-//             else if (row.select === 'Not Required') {
-//                 frappe.model.set_value(cdt, cdn, 'preview', "");
-//             }
-//         }
-
-//         // Refresh the field after updating the preview value
-//         frm.refresh_field('country_code_logic_table');
-//     }
-// });

@@ -1,0 +1,46 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2025-03-06 12:28:17.187055",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "doctype_list",
+  "territory_type",
+  "preview"
+ ],
+ "fields": [
+  {
+   "fieldname": "doctype_list",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "DocType List",
+   "options": "DocType"
+  },
+  {
+   "fieldname": "preview",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "preview"
+  },
+  {
+   "fieldname": "territory_type",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Territory Type",
+   "options": "Territory Type"
+  }
+ ],
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2025-03-06 12:32:15.670159",
+ "modified_by": "Administrator",
+ "module": "Location Wise Code",
+ "name": "Logic Code Boundaries",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

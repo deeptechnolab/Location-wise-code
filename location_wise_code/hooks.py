@@ -43,9 +43,15 @@ app_license = "mit"
 # page_js = {"page" : "public/js/file.js"}
 
 # include js in doctype views
-doctype_js = { "Country": "public/js/country.js" }
+doctype_js = {
+    "Country": "public/js/country.js",
+    "Territory": "public/js/territory.js",
+    "Customer": "public/js/customer.js",
+    "Lead": "public/js/lead.js",
+    "Employee": "public/js/employee.js",
+}
 # doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
-# doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
+doctype_tree_js = {"Territory": "public/js/territory_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
 
 # Svg Icons
@@ -129,10 +135,10 @@ doctype_js = { "Country": "public/js/country.js" }
 # ---------------
 # Override standard doctype classes
 
-# override_doctype_class = {
-# 	"ToDo": "custom_app.overrides.CustomToDo"
-# }
-# 
+override_doctype_class = {
+    "Territory": "location_wise_code.public.py.territory.CustomTerritory",
+}
+#
 # Document Events
 # ---------------
 # Hook on document methods and events
@@ -146,7 +152,7 @@ doctype_js = { "Country": "public/js/country.js" }
 # }
 
 # doc_events ={
-    
+
 #     "after_save":location_wise_code.location_wise_code.method
 # }
 # Scheduled Tasks
@@ -251,5 +257,28 @@ fixtures = [
     {
         "dt": "Property Setter",
         "filters": [["module", "=", "Location Wise Code"]],
+    },
+    {
+        "dt": "Territory Type",
+        "filters": [
+            [
+                "territory_name",
+                "in",
+                [
+                    "Country Zone",
+                    "States",
+                    "State Zone",
+                    "Districts",
+                    "District Zone",
+                    "Area",
+                    "Area Zone",
+                    "Society",
+                    "Sub Society",
+                    "Street",
+                    "Country",
+                    "All Territories",
+                ],
+            ]
+        ],
     },
 ]

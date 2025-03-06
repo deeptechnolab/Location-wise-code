@@ -12,7 +12,9 @@
   "column_break_iknf",
   "country_code",
   "section_break_wzpg",
-  "country_code_logic_table"
+  "country_code_logic_table",
+  "section_break_uzqb",
+  "logic_code_boundaries"
  ],
  "fields": [
   {
@@ -55,12 +57,22 @@
    "fieldtype": "Table",
    "label": "Country Code Logic Table",
    "options": "Country Code Logic Table"
+  },
+  {
+   "fieldname": "section_break_uzqb",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "logic_code_boundaries",
+   "fieldtype": "Table",
+   "label": "Logic Code Boundaries",
+   "options": "Logic Code Boundaries"
   }
  ],
  "index_web_pages_for_search": 1,
  "is_submittable": 1,
  "links": [],
- "modified": "2024-09-11 17:27:05.245437",
+ "modified": "2025-03-06 12:31:01.746766",
  "modified_by": "Administrator",
  "module": "Location Wise Code",
  "name": "Country Code Logic",
