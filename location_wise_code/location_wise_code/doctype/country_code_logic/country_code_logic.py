@@ -24,9 +24,9 @@ class CountryCodeLogic(Document):
     @frappe.whitelist()
     def get_doctype_data(self):
         month_list = [
-            "Lead",
             "Employee",
-            "Customer",
+            # "Lead",
+            # "Customer",
         ]
         for m in month_list:
             mnth = self.append("logic_code_boundaries", {})

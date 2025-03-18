@@ -3,6 +3,22 @@
   "description": null,
   "docstatus": 0,
   "doctype": "Territory Type",
+  "modified": "2025-02-27 16:13:22.614653",
+  "name": "All Territories",
+  "territory_name": "All Territories"
+ },
+ {
+  "description": null,
+  "docstatus": 0,
+  "doctype": "Territory Type",
+  "modified": "2025-03-03 11:20:40.813263",
+  "name": "Country",
+  "territory_name": "Country"
+ },
+ {
+  "description": null,
+  "docstatus": 0,
+  "doctype": "Territory Type",
   "modified": "2025-02-27 11:33:19.492377",
   "name": "Society",
   "territory_name": "Society"
@@ -27,22 +43,6 @@
   "description": null,
   "docstatus": 0,
   "doctype": "Territory Type",
-  "modified": "2025-02-27 11:33:53.931536",
-  "name": "Area",
-  "territory_name": "Area"
- },
- {
-  "description": null,
-  "docstatus": 0,
-  "doctype": "Territory Type",
-  "modified": "2025-02-27 11:33:36.356222",
-  "name": "District Zone",
-  "territory_name": "District Zone"
- },
- {
-  "description": null,
-  "docstatus": 0,
-  "doctype": "Territory Type",
   "modified": "2025-02-27 10:43:31.849205",
   "name": "State Zone",
   "territory_name": "State Zone"
@@ -59,17 +59,25 @@
   "description": null,
   "docstatus": 0,
   "doctype": "Territory Type",
-  "modified": "2025-02-27 16:13:22.614653",
-  "name": "All Territories",
-  "territory_name": "All Territories"
+  "modified": "2025-02-27 11:33:44.940413",
+  "name": "States",
+  "territory_name": "States"
  },
  {
   "description": null,
   "docstatus": 0,
   "doctype": "Territory Type",
-  "modified": "2025-02-27 11:33:44.940413",
-  "name": "States",
-  "territory_name": "States"
+  "modified": "2025-02-27 10:43:28.460703",
+  "name": "Country Zone",
+  "territory_name": "Country Zone"
+ },
+ {
+  "description": null,
+  "docstatus": 0,
+  "doctype": "Territory Type",
+  "modified": "2025-02-27 11:33:36.356222",
+  "name": "District Zone",
+  "territory_name": "District Zone"
  },
  {
   "description": null,
@@ -83,16 +91,8 @@
   "description": null,
   "docstatus": 0,
   "doctype": "Territory Type",
-  "modified": "2025-03-03 11:20:40.813263",
-  "name": "Country",
-  "territory_name": "Country"
- },
- {
-  "description": null,
-  "docstatus": 0,
-  "doctype": "Territory Type",
-  "modified": "2025-02-27 10:43:28.460703",
-  "name": "Country Zone",
-  "territory_name": "Country Zone"
+  "modified": "2025-02-27 11:33:53.931536",
+  "name": "Area",
+  "territory_name": "Area"
  }
 ]
