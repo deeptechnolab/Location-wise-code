@@ -97,8 +97,6 @@ frappe.ui.form.on('Customer', {
             }));
             frm.refresh_field("territory");
         }
-
-
     },
 
     territory: function (frm) {

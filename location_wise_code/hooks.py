@@ -257,6 +257,10 @@ fixtures = [
         "dt": "Property Setter",
         "filters": [["module", "=", "Location Wise Code"]],
     },
+     {
+        "dt": "Workspace",
+        "filters": [["title", "=", "Location Wise Code"]],
+    },
     {
         "dt": "Territory Type",
         "filters": [
