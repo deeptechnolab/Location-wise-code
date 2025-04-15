@@ -91,7 +91,7 @@ frappe.ui.form.on('Lead', {
                     });
                 });
         } else {
-            frm.set_value("custom_sales_person", "Sales Team");
+            frm.set_value("custom_sales_person", "");
             frm.set_value("custom_territory_type", "Area");
             frm.set_query("territory", () => ({
                 filters: { "custom_territory_type": "Area", "custom_country": country }
