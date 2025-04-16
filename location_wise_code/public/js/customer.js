@@ -5,7 +5,7 @@ frappe.ui.form.on('Customer', {
         let user_email = frappe.session.user_email;
         let country = frappe.boot.sysdefaults.country;
 
-        if (frappe.session.logged_in_user !== "Administrator") {
+        if (!frm.doc.custom_sales_person && frappe.session.logged_in_user !== 'Administrator') {
             frappe.db.get_value("Employee", { user_id: user_email }, ["name", "employee_name"])
                 .then(response => {
                     let employee = response.message;
@@ -90,7 +90,7 @@ frappe.ui.form.on('Customer', {
                     });
                 });
         } else {
-            frm.set_value("custom_sales_person", "");
+            // frm.set_value("custom_sales_person", "");
             frm.set_value("custom_territory_type", "Area");
             frm.set_query("territory", () => ({
                 filters: { "custom_territory_type": "Area", "custom_country": country }
