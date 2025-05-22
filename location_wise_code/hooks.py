@@ -262,10 +262,6 @@ fixtures = [
         "filters": [["title", "=", "Location Wise Code"]],
     },
     {
-        "dt":"Territory",
-        "filters":[["territory_name","=","India"]]
-    },
-    {
         "dt": "Territory Type",
         "filters": [
             [
