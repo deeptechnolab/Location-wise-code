@@ -1,0 +1,18 @@
+[
+ {
+  "custom_country": "India",
+  "custom_parent_territory_type": "All Territories",
+  "custom_territory_type": "Country",
+  "custom_unique_code": "91",
+  "docstatus": 0,
+  "doctype": "Territory",
+  "is_group": 1,
+  "modified": "2025-03-24 14:50:06.887379",
+  "name": "91-India",
+  "old_parent": "All Territories",
+  "parent_territory": "All Territories",
+  "targets": [],
+  "territory_manager": null,
+  "territory_name": "India"
+ }
+]
