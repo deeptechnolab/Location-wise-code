@@ -152,3 +152,54 @@ def get_territory_details(territory_name):
             salesperson.get("custom_employee_designation", "") if salesperson else ""
         ),
     }
+
+
+import frappe
+from frappe.utils import today
+from frappe import _
+
+@frappe.whitelist()
+def get_sales_person_and_route_info():
+    user_email = frappe.session.user
+    country = frappe.db.get_single_value("System Settings", "country")
+
+    employee = frappe.db.get_value("Employee", {"user_id": user_email}, ["name", "employee_name"], as_dict=True)
+    if not employee:
+        frappe.throw(_("No employee found for the logged-in user."))
+
+    sales_person = frappe.db.get_value("Sales Person", {"employee": employee.name}, ["name", "custom_employee_designation"], as_dict=True)
+
+    result = {
+        "sales_person": None,
+        "designation": None,
+        "territory": None,
+        "country": country,
+        "assigned_territories": [],
+    }
+
+    if sales_person:
+        result["sales_person"] = sales_person.name
+        result["designation"] = sales_person.custom_employee_designation
+
+        # Check today's route allocation
+        route = frappe.db.get_value("Route Allocation", {
+            "sales_person": sales_person.name,
+            "status": "Working",
+            "date": today()
+        }, "area")
+
+        if route:
+            result["territory"] = route
+
+        assigned = frappe.get_all("Territory", {
+            "territory_manager": sales_person.name,
+            "custom_territory_type": "Area",
+            "custom_country": country
+        }, ["name"])
+
+        if assigned:
+            result["assigned_territories"] = [t.name for t in assigned]
+            return result
+
+
+    return result

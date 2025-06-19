@@ -61,17 +61,19 @@ frappe.ui.form.on('Customer', {
                                 "custom_country": country
                             }
                         }));
-                    } else {
-                        let territory_names = territories.map(t => t.name);
-                        frm.set_value("custom_territory_type", "Area");
-                        frm.set_query("territory", () => ({
-                            filters: {
-                                "name": ["descendants of", territory_names],
-                                "custom_territory_type": "Area",
-                                "custom_country": country
-                            }
-                        }));
-                    }
+                    } 
+                    
+                    // else {
+                    //     let territory_names = territories.map(t => t.name);
+                    //     frm.set_value("custom_territory_type", "Area");
+                    //     frm.set_query("territory", () => ({
+                    //         filters: {
+                    //             "name": ["descendants of", territory_names],
+                    //             "custom_territory_type": "Area",
+                    //             "custom_country": country
+                    //         }
+                    //     }));
+                    // }
 
                     // Apply Default Filter When No Sales Person
                     if (!territories.length) {
@@ -89,14 +91,15 @@ frappe.ui.form.on('Customer', {
                         message: err.message || "An unexpected error occurred."
                     });
                 });
-        } else {
-            // frm.set_value("custom_sales_person", "");
-            frm.set_value("custom_territory_type", "Area");
-            frm.set_query("territory", () => ({
-                filters: { "custom_territory_type": "Area", "custom_country": country }
-            }));
-            frm.refresh_field("territory");
-        }
+        } 
+        // else {
+        //     // frm.set_value("custom_sales_person", "");
+        //     frm.set_value("custom_territory_type", "Area");
+        //     frm.set_query("territory", () => ({
+        //         filters: { "custom_territory_type": "Area", "custom_country": country }
+        //     }));
+        //     frm.refresh_field("territory");
+        // }
     },
 
     territory: function (frm) {
