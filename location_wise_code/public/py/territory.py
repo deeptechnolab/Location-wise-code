@@ -98,6 +98,7 @@ def create_child_territory(
     territory_name,
     custom_country,
     custom_territory_type,
+    custom_zone_type=None,
     territory_manager=None,
 ):
     new_territory = frappe.get_doc(
@@ -106,6 +107,7 @@ def create_child_territory(
             "territory_name": territory_name,
             "parent_territory": parent_territory,
             "custom_territory_type": custom_territory_type,
+            "custom_zone_type": custom_zone_type,
             "custom_country": custom_country,
             "is_group": is_group,
             "custom_parent_territory_type": custom_parent_territory_type,
@@ -126,7 +128,7 @@ def get_territory_details(territory_name):
     territory = frappe.db.get_value(
         "Territory",
         territory_name,
-        ["custom_territory_type", "territory_manager"],
+        ["custom_territory_type", "territory_manager","custom_zone_type"],
         as_dict=True,
     )
 
@@ -151,6 +153,7 @@ def get_territory_details(territory_name):
         "custom_employee_designation": (
             salesperson.get("custom_employee_designation", "") if salesperson else ""
         ),
+        "custom_zone_type": territory.get("custom_zone_type", ""),
     }
 
 
