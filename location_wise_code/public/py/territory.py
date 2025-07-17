@@ -98,6 +98,7 @@ def create_child_territory(
     territory_name,
     custom_country,
     custom_territory_type,
+    custom_zone_type=None,
     territory_manager=None,
 ):
     new_territory = frappe.get_doc(
@@ -106,6 +107,7 @@ def create_child_territory(
             "territory_name": territory_name,
             "parent_territory": parent_territory,
             "custom_territory_type": custom_territory_type,
+            "custom_zone_type": custom_zone_type,
             "custom_country": custom_country,
             "is_group": is_group,
             "custom_parent_territory_type": custom_parent_territory_type,
@@ -126,7 +128,7 @@ def get_territory_details(territory_name):
     territory = frappe.db.get_value(
         "Territory",
         territory_name,
-        ["custom_territory_type", "territory_manager"],
+        ["custom_territory_type", "territory_manager","custom_zone_type"],
         as_dict=True,
     )
 
@@ -151,4 +153,119 @@ def get_territory_details(territory_name):
         "custom_employee_designation": (
             salesperson.get("custom_employee_designation", "") if salesperson else ""
         ),
+        "custom_zone_type": territory.get("custom_zone_type", ""),
     }
+
+
+import frappe
+from frappe.utils import today
+from frappe import _
+
+
+
+import frappe
+
+@frappe.whitelist()
+def get_employee_territory_context():
+    country = frappe.db.get_default("country")
+    result = {
+        "country": country,
+        "territory_type_filter": [],
+        "custom_territory_filter": {
+            "custom_country": country,
+            "custom_territory_type": ""
+        }
+    }
+
+    # Get Country Code Logic for the country
+    ccl = frappe.get_list("Country Code Logic", filters={"country": country}, fields=["name"])
+    if not ccl:
+        # 🔁 Fallback: No logic data → allow all Territory Types
+        territory_types = frappe.get_all("Territory Type", pluck="name")
+        result["territory_type_filter"] = territory_types
+        return result
+
+    # ✅ Proceed if logic exists
+    ccl_doc = frappe.get_doc("Country Code Logic", ccl[0].name)
+    logic_code_boundaries = ccl_doc.get("logic_code_boundaries", [])
+    country_code_logic_table = ccl_doc.get("country_code_logic_table", [])
+
+    # Get Employee's boundary config
+    employee_row = next((row for row in logic_code_boundaries if row.doctype_list == "Employee"), None)
+    if not employee_row or not employee_row.territory_type:
+        # Still fallback if row incomplete
+        territory_types = frappe.get_all("Territory Type", pluck="name")
+        result["territory_type_filter"] = territory_types
+        return result
+
+    # Get all types up to the boundary index
+    boundary_index = next(
+        (i for i, row in enumerate(country_code_logic_table) if row.doctype_list == employee_row.territory_type),
+        -1
+    )
+    if boundary_index >= 0:
+        result["territory_type_filter"] = [
+            row.doctype_list for row in country_code_logic_table[:boundary_index + 1]
+        ]
+
+    # Set filter for the Territory field
+    result["custom_territory_filter"]["custom_territory_type"] = employee_row.territory_type
+
+    return result
+
+
+@frappe.whitelist()
+def get_territory_unique_code(territory_name):
+    code = frappe.db.get_value("Territory", territory_name, "custom_unique_code")
+    return {"custom_unique_code": code}
+
+
+
+@frappe.whitelist()
+def get_sales_person_and_route_info():
+    user_email = frappe.session.user
+    country = frappe.db.get_single_value("System Settings", "country")
+
+    employee = frappe.db.get_value("Employee", {"user_id": user_email}, ["name", "employee_name"], as_dict=True)
+    if not employee:
+        frappe.throw(_("No employee found for the logged-in user."))
+
+    sales_person = frappe.db.get_value("Sales Person", {"employee": employee.name}, ["name", "custom_employee_designation"], as_dict=True)
+
+    result = {
+        "sales_person": None,
+        "designation": None,
+        "territory": None,
+        "country": country,
+        "assigned_territories": [],
+    }
+
+    if sales_person:
+        result["sales_person"] = sales_person.name
+        result["designation"] = sales_person.custom_employee_designation
+
+        # Check today's route allocation
+        route = frappe.db.get_value("Route Allocation", {
+            "sales_person": sales_person.name,
+            "status": "Working",
+            "date": today()
+        }, "area")
+
+        if route:
+            result["territory"] = route
+
+        assigned = frappe.get_all("Territory", {
+            "territory_manager": sales_person.name,
+            "custom_territory_type": "Area",
+            "custom_country": country
+        }, ["name"])
+
+        if assigned:
+            result["assigned_territories"] = [t.name for t in assigned]
+            return result
+
+
+    return result
+
+
+
