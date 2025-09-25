@@ -7,31 +7,33 @@ frappe.treeview_settings["Territory"] = {
         if (node.data.value === "All Territories") {
             return "All Territories";
         }
-    
+
         frappe.call({
             method: "location_wise_code.public.py.territory.get_territory_details",
             args: { territory_name: node.data.value },
             callback: function (res) {
                 if (res.message) {
                     let territoryType = res.message.custom_territory_type || "";
+                    let zoneType = res.message.custom_zone_type || "";
                     let employeeName = res.message.custom_employee_full_name || "";
                     let designation = res.message.custom_employee_designation || "";
                     let employeeDetails = employeeName && designation ? `${employeeName} - ${designation}` : employeeName || designation;
-    
+
                     let labelParts = [node.data.value];
                     if (territoryType) labelParts.push(`(${territoryType})`);
+                    if (territoryType === "District Zone" && zoneType) labelParts.push(`(${zoneType})`);
                     if (employeeDetails) labelParts.push(`(${employeeDetails})`);
-    
+
                     let labelHTML = `<span>${labelParts.join(" ")}</span>`;
-    
+
                     node.$tree_link.find(".tree-label").html(labelHTML);
                 }
             }
         });
-    
+
         return `<span>${node.data.value}</span>`;
     },
-    
+
 
 
     toolbar: [
@@ -110,10 +112,17 @@ frappe.treeview_settings["Territory"] = {
                             options: "Sales Person",
                             label: "Territory Manager",
                             reqd: 0
-                        }
+                        },
+                        {
+                            fieldname: "custom_zone_type",
+                            fieldtype: "Select",
+                            options: ["City", "Rural"],
+                            label: "Zone Type",
+                            depends_on: 'eval:doc.custom_territory_type == "District Zone"',
+                        },
                     ], (values) => {
                         let selectedItem = doctypeList.find(item => item.name === values.custom_territory_type);
-                        
+
                         // Always set is_parent_group to 1 if parent is "All Territories"
                         let isGroup = parentValue === "All Territories" ? 1 : (selectedItem ? selectedItem.is_parent_group : 0);
 
@@ -125,6 +134,7 @@ frappe.treeview_settings["Territory"] = {
                                 territory_name: values.territory_name,
                                 custom_country: parentData.custom_country || values.territory_name,
                                 custom_territory_type: values.custom_territory_type,
+                                custom_zone_type: values.custom_zone_type,
                                 territory_manager: values.territory_manager,
                                 is_group: isGroup
                             },

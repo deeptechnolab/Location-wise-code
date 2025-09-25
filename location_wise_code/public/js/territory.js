@@ -60,11 +60,6 @@ frappe.ui.form.on("Territory", {
                 }
             }
         });
-
-
-
-
-
     },
     custom_country: function (frm) {
         if (!frm.doc.custom_country) return;
